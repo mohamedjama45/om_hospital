@@ -1,0 +1,214 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+
+
+
+
+
+    <record id="bukaan_activity" model="ir.ui.view">
+        <field name="name">bukaan.activity</field>
+        <field name="model">hospital.bukaan</field>
+        <field name="arch" type="xml">
+            <activity string="Bukaan">
+                <field name="doctor_ids"/>
+                <field name="name"/>
+                <templates>
+                    <div t-name="activity-box">
+                        <img t-att-src="activity_image('hospital.doctor', 'image', record.doctor_ids.raw_value)"
+                             role="img" t-att-title="record.doctor_ids.value" t-att-alt="record.special_id.value"/>
+                        <div>
+                            <field name="name" display="full"/>
+                        </div>
+                    </div>
+                </templates>
+            </activity>
+        </field>
+    </record>
+
+
+    <!--    -->
+
+    <record id="bukaan_tree" model="ir.ui.view">
+        <field name="name">bukaan.tree</field>
+        <field name="model">hospital.bukaan</field>
+        <field name="arch" type="xml">
+            <tree export_xlsx="0">
+
+
+                <field name="name" decoration-it="1"/>
+                <field name="age" decoration-bf="1"/>
+                <field name="marital_status"/>
+                 <field name="booking_count" sum="Total Booking"/>
+                <field name="activity_ids" widget="list_activity" optional="show"/>
+                <field name="phone" optional="show"/>
+                <field name="gender"/>
+
+
+            </tree>
+        </field>
+    </record>
+
+    <!--Bukaan Tree-->
+
+
+    <!-- bukaan form -->
+
+    <record id="bukaan_form" model="ir.ui.view">
+        <field name="name">bukaan.form</field>
+        <field name="model">hospital.bukaan</field>
+        <field name="arch" type="xml">
+            <form>
+
+
+                <sheet>
+
+
+                    <div class="oe_button_box" name="button_box">
+
+
+                        <button class="oe_stat_button" type="object" name="action_view_booking"
+                                 icon="fa-star">
+                            <field string="Booking" name="booking_count" widget="statinfo"/>
+                        </button>
+
+                    </div>
+
+
+                    <div class="alert alert-info text-center o_form_header" role="alert"
+                          attrs="{'invisible': [('is_birthday', '=', False)]}">
+                          <a class="close" data-dismiss="alert" href="#">x</a>
+                          <div>
+                            <strong>Today is Your Birthday</strong>
+                          </div>
+                          <div>Happy Birthday
+                            <field name="name"  readonly="1"/>
+                          </div>
+                        </div>
+
+
+
+
+
+
+                    <div class="oe_title">
+                        <h1>
+
+                            <label for="name" string="Name" class="oe_edit_only"/>
+                             <field name="name"/>
+                        </h1>
+                    </div>
+
+
+                    <group>
+
+                        <group>
+                             <field name="date"/>
+                            <field name="age"/>
+<!--                            <field name="booking_count"/>-->
+
+                            <field name="tag_ids" widget="many2many_tags" options="{'color_field': 'color'}"/>
+
+                        </group>
+
+                        <group>
+                            <field name="phone" readonly="1" force_save="1"/>
+                            <field name="gender" widget="radio"/>
+                            <field name="doctor_ids" widget="many2many_checkboxes"/>
+                            <field name="active" invisible="1"/>
+                        </group>
+
+
+                    </group>
+
+                    <group string="Other information">
+
+                        <group>
+                            <field name="parent" attrs="{'invisible': [('age','>',18),('gender','=','male')]}"/>
+                            <field name="marital_status"/>
+                              <field name="is_birthday"/>
+                            <field name="partner_name" attrs="{'readonly': [('marital_status','=','single')], 'required':[('marital_status','=','married')]}"/>
+                        </group>
+
+                        <group>
+                            <field name="phone_number" widget="phone"/>
+                              <field name="email" widget="email"/>
+                            <field name="website" widget="url"/>
+                              <button name="action_send_mails" string="send email" type="object" class="oe_highlight"/>
+                        </group>
+
+                    </group>
+
+
+                    <notebook>
+                        <page name="prescription" string="Prescription">
+                            <field name="prescription"  placeholder="Enter your Html Codes"
+                                   options="{'collaborative':true, 'resizable':true,'codeview':true}"/>
+                        </page>
+                    </notebook>
+                </sheet>
+
+
+                <!--Chatter-->
+
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" groups="base.group_user"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+
+            </form>
+        </field>
+    </record>
+
+
+    <!-- Search Bukssn-->
+
+
+    <record id="view_hospital_bukaan_search" model="ir.ui.view">
+        <field name="name">bukaan.search</field>
+        <field name="model">hospital.bukaan</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="age"/>
+                <filter name="filter_male" string="Male" domain="[('gender','=','male')]"/>
+                <separator/>
+                <filter name="filter_female" string="Female" domain="[('gender','=','female')]"/>
+                <filter name="filter_archived" string="Archived" domain="[('active','=',False)]"/>
+                <group>
+                    <filter name="group_by_gender" string="Gender" context="{'group_by':'gender'}"/>
+                </group>
+
+                <searchpanel>
+                    <field name="gender" icon="fa-users" select="multi" enable_counters="1"/>
+                </searchpanel>
+
+            </search>
+        </field>
+    </record>
+
+
+    <!-- bukaan action and menu items -->
+
+    <record id="bukaan_action" model="ir.actions.act_window">
+        <field name="name">Qaybta Bukaanka</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">hospital.bukaan</field>
+        <field name="view_mode">tree,form,activity</field>
+        <field name="context">{'search_default_filter_male':1}</field>
+    </record>
+
+
+    <menuitem id="hospital_root"
+              name="Arafat Hospital" sequence="1">
+
+        <menuitem id="hospital_bukaan_root"
+                  name="Bukaanka"
+                  action="bukaan_action"
+                  sequence="1"/>
+
+    </menuitem>
+
+
+</odoo>

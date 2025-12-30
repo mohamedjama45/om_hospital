@@ -1,0 +1,9 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access.hospital.bukaan,access_hospital_bukaan,model_hospital_bukaan,,1,1,1,1
+access.hospital.doctor,access_hospital_doctor,model_hospital_doctor,,1,1,1,1
+access.hospital.special,access_hospital_special,model_hospital_special,,1,1,1,1
+access.hospital.booking,access_hospital_booking,model_hospital_booking,,1,1,1,1
+access.hospital.pharmacy,access_hospital_pharmacy,model_hospital_pharmacy,,1,1,1,1
+access.hospital.tags,access_hospital_tags,model_hospital_tags,,1,1,1,1
+access.operation,access_operation,model_operation,,1,1,1,1
+access.cancel.booking.wizard,access_cancel_booking_wizard,model_cancel_booking_wizard,,1,1,1,1

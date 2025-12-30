@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8" ?>
+
+<odoo>
+
+     <record id="operation_tree" model="ir.ui.view">
+        <field name="name">operation.tree</field>
+        <field name="model">operation</field>
+        <field name="arch" type="xml">
+            <tree>
+
+
+                     <field name="sequence" widget="handle"/>
+                     <field name="operation_name"/>
+                        <field name="doctor_id"/>
+
+
+
+
+
+
+
+            </tree>
+        </field>
+    </record>
+
+
+
+
+
+
+    <record id="operation_form" model="ir.ui.view">
+        <field name="name">operation.form</field>
+        <field name="model">operation</field>
+        <field name="arch" type="xml">
+            <form>
+
+                <sheet>
+                    <group>
+
+
+                        <field name="operation_name"/>
+                        <field name="doctor_id"/>
+                        <field name="reference_record"/>
+
+
+
+                    </group>
+                </sheet>
+
+            </form>
+        </field>
+    </record>
+
+
+
+    <record id="operation_action" model="ir.actions.act_window">
+        <field name="name">Operations</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">operation</field>
+        <field name="view_mode">tree,kanban,form</field>
+    </record>
+
+
+    <menuitem
+        id="hospital_operation"
+        name="Operations"
+        parent="hospital_configure_root"
+        action="operation_action"
+        sequence="2" />
+
+
+</odoo>

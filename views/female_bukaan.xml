@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+
+
+
+
+<!-- -->
+
+     <record id="bukaan_female_action" model="ir.actions.act_window">
+            <field name="name">Qaybta Dumarka</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">hospital.bukaan</field>
+            <field name="view_mode">tree,form</field>
+           <field name="domain">[('gender','=','female'),('age','&lt;=',5)]</field>
+        </record>
+
+
+
+
+        <menuitem id="hospital_female_root"
+            name="Female Patients"
+            parent="hospital_bukaan_root"
+            action="bukaan_female_action"
+            sequence="1"/>
+
+
+
+
+
+
+
+
+
+</odoo>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+
+    <record id="seq_hospital_bukaan" model="ir.sequence">
+        <field name="name">Hospital Bukaan</field>
+        <field name="code">hospital.bukaan</field>
+        <field name="prefix">HC</field>
+        <field name="padding">4</field>
+        <field name="company_id" eval="False"/>
+    </record>
+
+
+</odoo>

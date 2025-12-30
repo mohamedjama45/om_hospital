@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+
+
+
+    <data noupdate="1">
+
+        <record id="bukaan_tag_vip" model="hospital.tags">
+            <field name="name">Vip</field>
+        </record>
+
+        <record id="bukaan_tag_kid" model="hospital.tags">
+            <field name="name">Kid</field>
+        </record>
+
+
+        <record id="bukaan_tag_adult" model="hospital.tags" forcecreate="0">
+            <field name="name">Adult</field>
+        </record>
+
+        <record id="bukaan_tag_student" model="hospital.tags">
+            <field name="name">Student</field>
+        </record>
+
+    </data>
+
+
+
+
+</odoo>

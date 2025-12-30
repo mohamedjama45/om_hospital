@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Server Action: Mark as Done -->
+    <record id="action_mark_as_done" model="ir.actions.server">
+        <field name="name">Mark as Done</field>
+        <field name="type">ir.actions.server</field>
+        <field name="model_id" ref="model_hospital_booking" />
+        <field name="binding_model_id" ref="model_hospital_booking" />
+        <field name="state">code</field>
+        <field name="code">
+            for record in records:
+                if record.state == 'in_progress':
+                    record.action_done()
+        </field>
+    </record>
+
+    <!-- Calendar view -->
+    <record id="booking_calendar" model="ir.ui.view">
+        <field name="name">booking.calendar</field>
+        <field name="model">hospital.booking</field>
+        <field name="arch" type="xml">
+            <calendar string="Booking" date_start="booking_date">
+                <field name="bukaan_id" invisible="1"/>
+            </calendar>
+        </field>
+    </record>
+
+    <!-- Tree view -->
+    <record id="booking_tree" model="ir.ui.view">
+        <field name="name">booking.tree</field>
+        <field name="model">hospital.booking</field>
+        <field name="arch" type="xml">
+            <tree decoration-success="state == 'done'" multi_edit="1">
+                <header>
+<!--                    <button name="%(action_cancel_booking_wizard)d"-->
+<!--                            string="Cancel Booking"-->
+<!--                            type="action"-->
+<!--                            class="btn btn-danger"/>-->
+                    <button name="action_in_progress" string="In Progress" class="oe_highlight ps-2" type="object"/>
+                </header>
+
+                <field name="id"/>
+                <field name="bukaan_id"/>
+                <field name="name"/>
+                <field name="doctor_id"/>
+                <field name="date"/>
+                <field name="state"/>
+                <field name="tag_id"/>
+                <button name="action_done" string="Done" class="oe_highlight" type="object"
+                        attrs="{'invisible': [('state','=','done')]}"/>
+                <groupby name="bukaan_id">
+                    <button name="edit" string="edit" type="edit" />
+                </groupby>
+                <field name="progress" widget="progressbar"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Form view -->
+    <record id="booking_form" model="ir.ui.view">
+        <field name="name">booking.form</field>
+        <field name="model">hospital.booking</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <field name="state" widget="statusbar" nolabel="1"/>
+                    <button name="action_done" string="Done" class="oe_highlight" type="object"/>
+                </header>
+                <sheet>
+                    <group>
+                        <button name="action_button" string="Button Cusub" type="object" class="oe_highlight"/>
+                        <field name="bukaan_id" widget="selection"/>
+                        <field name="doctor_id"/>
+                        <field name="name"/>
+                        <field name="date"/>
+                        <field name="tag_id"/>
+                        <button name="action_notification" string="Notification Button" type="object" class="oe_highlight"/>
+                    </group>
+
+                    <notebook>
+                        <page string="Pharmacy" name="pharmacy">
+                            <field name="pharmacy_lines_ids">
+                                <tree editable="bottom">
+                                    <field name="sl_no" readonly="1"/>
+                                    <field name="product_id"/>
+                                    <field name="price_unit" widget="monetary"
+                                    options="{'currency_field': 'currency_id', 'field_digits': True}"/>
+                                    <field name="qty"/>
+                                    <field name="currency_id" invisible="1"/>
+                                    <field name="price_subtotal"/>
+                                </tree>
+                                <form>
+                                    <group>
+                                        <field name="product_id"/>
+                                        <field name="price_unit"/>
+                                        <field name="qty"/>
+                                    </group>
+                                </form>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Window action for booking -->
+    <record id="booking_action" model="ir.actions.act_window">
+        <field name="name">Booking Patient</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">hospital.booking</field>
+        <field name="view_mode">tree,form,kanban,calendar</field>
+    </record>
+
+    <!-- Cancel Booking Wizard action -->
+    <record id="action_cancel_booking_wizard" model="ir.actions.act_window">
+        <field name="name">Cancel Booking</field>
+        <field name="res_model">cancel.booking.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="context">{'default_booking_id': active_id}</field>
+    </record>
+
+    <!-- Menu items -->
+    <menuitem id="hospital_root" name="Hospital Management" sequence="1"/>
+    <menuitem id="hospital_booking_root" name="Manage Booking" parent="hospital_root" sequence="4"/>
+    <menuitem id="hospital_booking" name="Bookings" parent="hospital_booking_root" action="booking_action" sequence="1"/>
+
+</odoo>

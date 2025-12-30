@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+
+
+    <record id="tag_tree" model="ir.ui.view">
+        <field name="name">tag.tree</field>
+        <field name="model">hospital.tags</field>
+        <field name="arch" type="xml">
+            <tree>
+               <header>
+                     <button name="add_new_tag" type="object" string="Create Method"/>
+                    <button name="browse_tag" type="object" string="Browse Method"/>
+                    <button name="write_tag" type="object" string="Write Method"/>
+                    <button name="unlink_tag" type="object" string="Unlink Method"/>
+                    <button name="search_tag" type="object" string="Search Method"/>
+                   <button name="search_count_tag" type="object" string="Search Count Method"/>
+                    <button name="get_metadata_tag" type="object" string="metadata Method"/>
+               </header>
+
+
+                    <field name="name"/>
+                     <field name="color" widget="color_picker" />
+
+
+
+
+
+            </tree>
+        </field>
+    </record>
+
+
+
+
+
+
+    <record id="tag_form" model="ir.ui.view">
+        <field name="name">tag.form</field>
+        <field name="model">hospital.tags</field>
+        <field name="arch" type="xml">
+            <form>
+
+                <sheet>
+                    <group>
+
+
+                            <field name="name" />
+                        <field name="color" widget="color_picker" />
+
+
+
+
+                    </group>
+                </sheet>
+
+            </form>
+        </field>
+    </record>
+
+
+
+
+     <record id="configure_action" model="ir.actions.act_window">
+            <field name="name">Tags</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">hospital.tags</field>
+            <field name="view_mode">tree,kanban,form</field>
+        </record>
+
+
+
+        <menuitem id="hospital_configure_root"
+            name="Configuration"
+            parent="hospital_root"
+
+            sequence="5"/>
+
+
+        <menuitem id="hospital_tags_root"
+            name="Tags"
+            parent="hospital_configure_root"
+            action="configure_action"
+            sequence="1"/>
+
+
+
+
+
+
+
+
+
+
+</odoo>
